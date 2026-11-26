@@ -1,9 +1,8 @@
 package com.example.pam11.repositori
 
 import android.app.Application
-import com.example.mydatasiswa.apiservice.ServiceApiSiswa
-import com.jakewharton.retrofit2.converter.kotlinx.serialization
-.asConverterFactory
+import com.example.pam11.apiservice.ServiceApiSiswa
+import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient

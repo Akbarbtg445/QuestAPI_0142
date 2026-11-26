@@ -1,20 +1,19 @@
 package com.example.pam11.repositori
 
-import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.createSavedStateHandle
-import androidx.lifecycle.viewmodel.CreationExtras
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
-import com.example.mydatasiswa.repositori.AplikasiDataSiswa
+import com.example.pam11.apiservice.ServiceApiSiswa
+import com.example.pam11.modeldata.DataSiswa
 
-fun CreationExtras.aplikasiDataSiswa(): AplikasiDataSiswa = (
-        this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY]
-                as AplikasiDataSiswa
-        )
+interface RepositoryDataSiswa {
+    suspend fun getDataSiswa(): List<DataSiswa>
+    suspend fun postDataSiswa(dataSiswa: DataSiswa): retrofit2.Response<Void>
+}
 
-object PenyediaViewModel {
-    val Factory = viewModelFactory {
-        initializer { HomeViewModel(aplikasiDataSiswa().container.repositoryDataSiswa) }
-        initializer { EntryViewModel(aplikasiDataSiswa().container.repositoryDataSiswa) }
-    }
+class JaringanRepositoryDataSiswa(
+    private val serviceApiSiswa: ServiceApiSiswa
+) : RepositoryDataSiswa {
+    override suspend fun getDataSiswa(): List<DataSiswa> =
+        serviceApiSiswa.getSiswa()
+
+    override suspend fun postDataSiswa(dataSiswa: DataSiswa): retrofit2.Response<Void> =
+        serviceApiSiswa.postSiswa(dataSiswa)
 }
