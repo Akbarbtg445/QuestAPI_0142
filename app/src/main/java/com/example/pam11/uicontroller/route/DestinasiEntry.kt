@@ -1,5 +1,5 @@
 package com.example.pam11.uicontroller.route
-import com.example.mydatasiswa.R
+import com.example.pam11.R
 
 object DestinasiEntry : DestinasiNavigasi {
     override val route = "item_entry"
