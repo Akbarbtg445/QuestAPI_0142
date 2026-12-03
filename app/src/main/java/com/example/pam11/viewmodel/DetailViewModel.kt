@@ -13,6 +13,7 @@ import com.example.pam11.uicontroller.route.DestinasiDetail
 import kotlinx.coroutines.launch
 import retrofit2.HttpException
 import java.io.IOException
+import retrofit2.Response
 
 sealed interface StatusUIDetail {
     data class Success(val satusiswa: DataSiswa) : StatusUIDetail
@@ -47,7 +48,7 @@ class DetailViewModel(
     }
     @SuppressLint("SuspiciousIndetation")
     suspend fun hapusSatusiswa() {
-        vol resp:Response<Void> = repositoryDataSiswa.hapusSatuSiswa(idSiswa)
+        val resp:Response<Void> = repositoryDataSiswa.hapusSatuSiswa(idSiswa)
 
         if (resp.isSuccessful){
             println("Sukses Hapus Data: ${resp.message()}")
