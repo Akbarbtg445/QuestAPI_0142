@@ -1,5 +1,6 @@
 package com.example.pam11.viewmodel
 
+import android.annotation.SuppressLint
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -42,6 +43,16 @@ class DetailViewModel(
             } catch (e: HttpException) {
                 StatusUIDetail.Error
             }
+        }
+    }
+    @SuppressLint("SuspiciousIndetation")
+    suspend fun hapusSatusiswa() {
+        vol resp:Response<Void> = repositoryDataSiswa.hapusSatuSiswa(idSiswa)
+
+        if (resp.isSuccessful){
+            println("Sukses Hapus Data: ${resp.message()}")
+        }else{
+            println("Gagal Hapus Data: ${resp.errorBody()}")
         }
     }
 }
