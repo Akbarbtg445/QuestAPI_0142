@@ -1,5 +1,19 @@
 package com.example.pam11.viewmodel
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.pam11.modeldata.DetailSiswa
+import com.example.pam11.modeldata.UIStateSiswa
+import com.example.pam11.modeldata.toDataSiswa
+import com.example.pam11.modeldata.toUiStateSiswa
+import com.example.pam11.repositori.RepositoryDataSiswa
+import com.example.pam11.uicontroller.route.DestinasiDetail
+import kotlinx.coroutines.launch
+import retrofit2.Response
 class EditViewModel(
     savedStateHandle: SavedStateHandle,
     private val repositoryDataSiswa: RepositoryDataSiswa
