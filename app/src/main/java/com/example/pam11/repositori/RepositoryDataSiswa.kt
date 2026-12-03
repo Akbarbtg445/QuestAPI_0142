@@ -11,8 +11,7 @@ interface RepositoryDataSiswa {
 
     suspend fun editSatuSiwa(id: Int,dataSiswa: DataSiswa):retrofit2.Response<Void>
 
-
-
+    suspend fun  hapusSatuSiswa(id: Int):retrofit2.Response<Void>
 
 }
 
