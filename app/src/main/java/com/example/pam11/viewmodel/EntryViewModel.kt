@@ -14,6 +14,12 @@ class EntryViewModel(private val repositoryDataSiswa: RepositoryDataSiswa): View
     var uiStateSiswa by mutableStateOf(UIStateSiswa())
         private set
 
+    var errorMessage by mutableStateOf<String?>(null)
+        private set
+
+    var isSubmitting by mutableStateOf(false)
+        private set
+
     //Fungsi untuk memvalidasi input
     private fun validasiInput(uiState: DetailSiswa = uiStateSiswa.detailSiswa ): Boolean {
         return with(uiState) {
@@ -22,20 +28,36 @@ class EntryViewModel(private val repositoryDataSiswa: RepositoryDataSiswa): View
     }
     //Fungsi untuk menangani saat ada perubahan pada text input
     fun updateUiState(detailSiswa: DetailSiswa) {
+        errorMessage = null
         uiStateSiswa =
             UIStateSiswa(detailSiswa = detailSiswa, isEntryValid = validasiInput(detailSiswa))
     }
 
     /* Fungsi untuk menyimpan data yang di-entry */
-    suspend fun addSiswa() {
-        if (validasiInput()) {
-            val sip:Response<Void> =repositoryDataSiswa.postDataSiswa(uiStateSiswa.detailSiswa
-                .toDataSiswa())
-            if (sip.isSuccessful){
+    suspend fun addSiswa(): Boolean {
+        if (!validasiInput()) return false
+        isSubmitting = true
+        errorMessage = null
+        return try {
+            val sip: Response<Void> = repositoryDataSiswa.postDataSiswa(
+                uiStateSiswa.detailSiswa.toDataSiswa()
+            )
+            if (sip.isSuccessful) {
                 println("Sukses Tambah Data : ${sip.message()}")
-            }else{
-                println("Gagal tambah data : ${sip.errorBody()}")
+                true
+            } else {
+                val err = "Gagal tambah data (${sip.code()}): ${sip.message()}"
+                println(err)
+                errorMessage = err
+                false
             }
+        } catch (e: Exception) {
+            val err = "Gagal terhubung ke server: ${e.localizedMessage ?: e.javaClass.simpleName}"
+            println(err)
+            errorMessage = err
+            false
+        } finally {
+            isSubmitting = false
         }
     }
 }
