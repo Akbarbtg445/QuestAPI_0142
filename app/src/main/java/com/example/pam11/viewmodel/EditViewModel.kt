@@ -27,26 +27,31 @@ class EditViewModel(
     init {
         viewModelScope.launch {
             uiStateSiswa = repositoryDataSiswa.getSatuSiswa(idSiswa)
-                .toUIStateSiswa(isEntryValid = true)
+                .toUiStateSiswa(isEntryValid = true)
         }
     }
 
-    fun updateUIState(detailSiswa: DetailSiswa) {
+    fun updateUiState(detailSiswa: DetailSiswa) {
         uiStateSiswa =
             UIStateSiswa(detailSiswa = detailSiswa, isEntryValid = validasiInput(uiState = detailSiswa))
     }
-    private fun validasiInput(uiState: DetailSiswa=uiStateSiswa.detailSiswa): Boolean {
-        return with (receiver = uiState) {
-            nama.isNotBlank()&& alamat.isNotBlank() && telpon.isNotBlank()
+
+    private fun validasiInput(uiState: DetailSiswa = uiStateSiswa.detailSiswa): Boolean {
+        return with(receiver = uiState) {
+            nama.isNotBlank() && alamat.isNotBlank() && telpon.isNotBlank()
         }
     }
-    suspend fun editSatuSiswa(){
-        if (validasiInput(uiStateSiswa:detailsiswa)){
-    val call: Response<Void> = repositoryDataSiswa.editSatuSiswa(idSiswa,dataSiswa=uiStateSiswa.detailSiswa.toDataSiswa())
-            if (call.isSuccesful){
+
+    suspend fun editSatuSiswa() {
+        if (validasiInput(uiStateSiswa.detailSiswa)) {
+            val call: Response<Void> = repositoryDataSiswa.editSatuSiswa(
+                idSiswa,
+                dataSiswa = uiStateSiswa.detailSiswa.toDataSiswa()
+            )
+            if (call.isSuccessful) {
                 println("Update Sukses:${call.message()}")
-            }else{
-                println("Update Eroor:${call.errorBody()}")
+            } else {
+                println("Update Error:${call.errorBody()}")
             }
         }
     }

@@ -62,7 +62,7 @@ fun DetailSiswaScreen(
             FloatingActionButton(
                 onClick = {
                     when (uiState) {
-                        is StatusUIDetail.Success -> navigateToEditItem(uiState.satuSiswa.id)
+                        is StatusUIDetail.Success -> navigateToEditItem(uiState.satusiswa.id)
                         else -> {}
                     }
                 },
@@ -82,7 +82,7 @@ fun DetailSiswaScreen(
             statusUIDetail = viewModel.statusUIDetail,
             onDelete = {
                 coroutineScope.launch {
-                    viewModel.hapusSatuSiswa()
+                    viewModel.hapusSatusiswa()
                     navigateBack()
                 }
             },
@@ -106,7 +106,7 @@ private fun BodyDetailDataSiswa(
         when (statusUIDetail) {
             is StatusUIDetail.Loading -> LoadingScreen()
             is StatusUIDetail.Success -> DetailDataSiswa(
-                siswa = statusUIDetail.satuSiswa,
+                siswa = statusUIDetail.satusiswa,
                 onDelete = onDelete,
                 modifier = Modifier.fillMaxWidth()
             )
